@@ -4,6 +4,11 @@ The most important changes in each release. The Play Store notes for a release
 are in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 Dates are when the build was uploaded to Play.
 
+## 0.1.2 (versionCode 3) – 2026-12-13
+
+- Show Y&D Home on the first-run screen.
+- Download the optional Arch Linux ARM root filesystem over HTTPS.
+
 ## 0.1.1 (versionCode 2) – 2026-12-13
 
 - Use Y&D Home branding, updates and announcements.
