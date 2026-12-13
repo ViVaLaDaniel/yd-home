@@ -35,3 +35,5 @@ GitHub Actions run 49163631160 passed Kotlin and native tests, Android lint and 
 The 0.1.1 and 0.1.2 CI previews have different signing certificates. The 0.1.1 installation and its data stay on the test phone. Subsequent installable preview builds should be signed with a persistent preview key kept outside Git.
 
 The 0.1.1 catalog displayed 494 widgets and 97 apps on Redmi 14C. For the Linux installation test, the Arch Linux ARM release signature was verified locally using the build-system key fingerprint published by Arch Linux ARM. The archive was copied to the app's external files directory over USB and its SHA-256 was compared on the phone. The existing installation then finished unpacking the root filesystem and setting up pacman. These checks cover the locally staged archive on 0.1.1, rather than a full network install performed by 0.1.2.
+
+The Redmi test subsequently completed: the app recorded setup=true and the Linux settings screen reported Arch Linux installed and running. Omarchy packages finished installing and the Codex 0.177.3 payload and shim were present. Codex was not signed in or run. Xiaomi Home remained the Android default launcher.
