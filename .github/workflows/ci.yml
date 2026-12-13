@@ -75,13 +75,21 @@ jobs:
       # Both variants are linted, and the preview uses Play permissions.
       # The play build adds Play's in-app updates and their dependencies; linting it too catches what they break.
       - name: Build and lint
-        run: ./gradlew :app:assemblePlayDebug :app:lintFossDebug :app:lintPlayDebug
+        run: ./gradlew :app:assemblePlayDebug :app:assembleFossRelease :app:lintFossDebug :app:lintPlayDebug
 
       - name: Upload preview APK
         uses: actions/upload-artifact@v7
         with:
           name: yd-home-preview
           path: app/build/outputs/apk/play/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload unsigned GitHub APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: yd-home-github-unsigned
+          path: app/build/outputs/apk/foss/release/*-unsigned.apk
           if-no-files-found: error
           retention-days: 7
 

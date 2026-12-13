@@ -15,7 +15,19 @@
         android:name="android.hardware.telephony"
         android:required="false" />
 
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
     <application>
+        <provider
+            android:name="dev.omalauncher.GitHubUpdateProvider"
+            android:authorities="${applicationId}.updates"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/github_update_paths" />
+        </provider>
+
         <!-- Double tap on home and launcher("lock") lock the screen with it. It asks for no events and no window
              content. Play allows an accessibility service only with a declaration, so the Play build doesn't have it. -->
         <service

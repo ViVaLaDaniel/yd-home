@@ -103,4 +103,6 @@
     <string name="settings_minutes_ago">%1$d mnt lalu</string>
     <string name="settings_hours_ago">%1$d jam lalu</string>
     <string name="settings_days_ago">%1$d hr lalu</string>
+    <string name="settings_github_update_notice">Pembaruan Y&amp;D Home tersedia di pengaturan</string>
+    <string name="settings_github_update_failed">Pembaruan tidak dapat disiapkan. Coba lagi.</string>
 </resources>

@@ -4,6 +4,11 @@ The most important changes in each release. The Play Store notes for a release
 are in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 Dates are when the build was uploaded to Play.
 
+## 0.1.3 (versionCode 4) – 2026-12-13
+
+- Notify GitHub users when a stable update is available.
+- Download and verify the update in Y&D Home before opening Android's installer.
+
 ## 0.1.2 (versionCode 3) – 2026-12-13
 
 - Show Y&D Home on the first-run screen.

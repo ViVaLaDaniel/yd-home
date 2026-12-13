@@ -118,4 +118,6 @@
     <string name="settings_minutes_ago">%1$d phút trước</string>
     <string name="settings_hours_ago">%1$d giờ trước</string>
     <string name="settings_days_ago">%1$d ngày trước</string>
+    <string name="settings_github_update_notice">Có bản cập nhật Y&amp;D Home trong phần cài đặt</string>
+    <string name="settings_github_update_failed">Không thể chuẩn bị bản cập nhật. Hãy thử lại.</string>
 </resources>

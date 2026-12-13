@@ -119,4 +119,6 @@
     <string name="settings_minutes_ago">%1$d분 전</string>
     <string name="settings_hours_ago">%1$d시간 전</string>
     <string name="settings_days_ago">%1$d일 전</string>
+    <string name="settings_github_update_notice">설정에서 Y&amp;D Home을 업데이트할 수 있습니다</string>
+    <string name="settings_github_update_failed">업데이트를 준비할 수 없습니다. 다시 시도해 주세요.</string>
 </resources>

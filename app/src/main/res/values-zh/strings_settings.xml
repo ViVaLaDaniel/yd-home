@@ -103,4 +103,6 @@
     <string name="settings_minutes_ago">%1$d 分钟前</string>
     <string name="settings_hours_ago">%1$d 小时前</string>
     <string name="settings_days_ago">%1$d 天前</string>
+    <string name="settings_github_update_notice">可在设置中更新 Y&amp;D Home</string>
+    <string name="settings_github_update_failed">无法准备更新，请重试。</string>
 </resources>

@@ -104,4 +104,6 @@
     <string name="settings_minutes_ago">%1$d dk önce</string>
     <string name="settings_hours_ago">%1$d sa önce</string>
     <string name="settings_days_ago">%1$d gün önce</string>
+    <string name="settings_github_update_notice">Y&amp;D Home güncellemesi ayarlarda mevcut</string>
+    <string name="settings_github_update_failed">Güncelleme hazırlanamadı. Tekrar dene.</string>
 </resources>

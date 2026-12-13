@@ -119,4 +119,6 @@
     <string name="settings_minutes_ago">%1$d دقیقه پیش</string>
     <string name="settings_hours_ago">%1$d ساعت پیش</string>
     <string name="settings_days_ago">%1$d روز پیش</string>
+    <string name="settings_github_update_notice">به‌روزرسانی Y&amp;D Home در تنظیمات در دسترس است</string>
+    <string name="settings_github_update_failed">آماده‌سازی به‌روزرسانی ممکن نبود. دوباره تلاش کنید.</string>
 </resources>

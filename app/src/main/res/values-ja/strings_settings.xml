@@ -103,4 +103,6 @@
     <string name="settings_minutes_ago">%1$d 分前</string>
     <string name="settings_hours_ago">%1$d 時間前</string>
     <string name="settings_days_ago">%1$d 日前</string>
+    <string name="settings_github_update_notice">設定から Y&amp;D Home を更新できます</string>
+    <string name="settings_github_update_failed">更新を準備できませんでした。もう一度お試しください。</string>
 </resources>

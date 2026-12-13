@@ -112,4 +112,6 @@
     <string name="settings_minutes_ago">vor %1$d min</string>
     <string name="settings_hours_ago">vor %1$d std</string>
     <string name="settings_days_ago">vor %1$d tg</string>
+    <string name="settings_github_update_notice">Y&amp;D Home-Update in den Einstellungen verfügbar</string>
+    <string name="settings_github_update_failed">Das Update konnte nicht vorbereitet werden. Versuche es erneut.</string>
 </resources>

@@ -105,4 +105,6 @@
     <string name="settings_minutes_ago">hace %1$d min</string>
     <string name="settings_hours_ago">hace %1$d h</string>
     <string name="settings_days_ago">hace %1$d d</string>
+    <string name="settings_github_update_notice">Actualización de Y&amp;D Home disponible en los ajustes</string>
+    <string name="settings_github_update_failed">No se pudo preparar la actualización. Vuelve a intentarlo.</string>
 </resources>

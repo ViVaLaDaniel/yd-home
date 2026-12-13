@@ -123,4 +123,6 @@
     <string name="settings_minutes_ago">منذ %1$d د</string>
     <string name="settings_hours_ago">منذ %1$d س</string>
     <string name="settings_days_ago">منذ %1$d ي</string>
+    <string name="settings_github_update_notice">يتوفر تحديث Y&amp;D Home في الإعدادات</string>
+    <string name="settings_github_update_failed">تعذر تجهيز التحديث. حاول مجددًا.</string>
 </resources>

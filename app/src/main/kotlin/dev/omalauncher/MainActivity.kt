@@ -12,6 +12,9 @@ import android.util.Log
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.inputmethod.InputMethodManager
+import android.widget.Toast
+import androidx.core.content.edit
+import dev.omalauncher.storage.LauncherData
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.lifecycle.lifecycleScope
@@ -67,6 +70,15 @@ class MainActivity : ComponentActivity() {
         setContent {
             KeyIndicated { LauncherDirection { LauncherRoot(runtime, state) } }
             SystemBarsEffect(this@MainActivity)
+            val update = runtime.launcherUpdates.version
+            LaunchedEffect(update) {
+                val version = update ?: return@LaunchedEffect
+                val prefs = LauncherData.prefs(this@MainActivity)
+                if (prefs.getString("last_github_update_notice", null) != version) {
+                    Toast.makeText(this@MainActivity, R.string.settings_github_update_notice, Toast.LENGTH_LONG).show()
+                    prefs.edit { putString("last_github_update_notice", version) }
+                }
+            }
             val fullScreen by remember { derivedStateOf { state.fullScreen && runtime.widgets.openScreen == null } }
             val statusBar = LauncherStyle.style[Style.STATUS_BAR_SHOWN] && !fullScreen
             LaunchedEffect(statusBar) { showStatusBar(this@MainActivity, statusBar) }
@@ -101,6 +113,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (BuildConfig.FLAVOR == "foss") runtime.launcherUpdates.check()
         away = false
         runtime.wm.focus(null)
         runtime.keyboard.imagePicker = imagePicker

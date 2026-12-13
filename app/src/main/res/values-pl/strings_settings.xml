@@ -122,4 +122,6 @@
     <string name="settings_minutes_ago">%1$d min temu</string>
     <string name="settings_hours_ago">%1$d godz. temu</string>
     <string name="settings_days_ago">%1$d d temu</string>
+    <string name="settings_github_update_notice">Aktualizacja Y&amp;D Home jest dostępna w ustawieniach</string>
+    <string name="settings_github_update_failed">Nie udało się przygotować aktualizacji. Spróbuj ponownie.</string>
 </resources>
