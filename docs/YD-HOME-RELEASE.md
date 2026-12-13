@@ -45,3 +45,11 @@ The FOSS APK checks public GitHub releases, announces a new compatible version o
 CI produces the unsigned FOSS APK as the yd-home-github-unsigned artifact. The Windows maintainer runs scripts/publish-github-release.ps1 with the successful main CI run ID, official Android SDK apksigner.jar, and output directory. With -Publish it signs locally, verifies the APK, and publishes it with SHA256SUMS at the checked commit. The persistent GitHub key and its Windows-protected password stay in the local YDHome/Signing directory. Preserve that key securely for future GitHub releases. GitHub Actions receives unsigned artifacts and no signing credentials.
 
 Earlier debug previews are a different signing lineage. Installing the GitHub release over an existing debug preview is incompatible with Android's update rules. Physical testing of a GitHub-to-GitHub update requires an existing APK in this release lineage.
+
+GitHub Actions run 49167168112 passed for 0.1.3. The public APK is signed with certificate SHA-256 `cffd32013f828724e04b83f80c3c793b96fdba3f87334baf540c9a2f0012ea18`. A fresh public download matched the asset digest and the locally signed APK. The manifest identifies `com.vivaladaniel.ydhome` at version 0.1.3, version code 4.
+
+## Android terminal regression check
+
+From a checkout, run `uv run --script scripts/test-android-terminal.py --serial DEVICE_SERIAL` with a connected Android device that has Arch and a Codex shortcut configured in Y&D Home. Use English, Russian or Ukrainian app text and keep the terminal keyboard button enabled. The script opens the shortcut, backgrounds it with Home, returns to the same task from Android Recents, checks Android's input connection, and tests both Back and the terminal navigation controls. The default Recents selector is for Xiaomi Home. Use `--recents-card` with the card's accessibility description pattern on other launchers. The test opens a new Codex session and does not submit a prompt.
+
+On the existing 0.1.1 preview, the Redmi 14C reproduced the lost terminal input after returning to the same Codex task. A separate check returned to Xiaomi Home after pressing Back on a resumed Codex task. On-device verification of the signed fix requires the GitHub build installed on a separate test device or a compatible installation.

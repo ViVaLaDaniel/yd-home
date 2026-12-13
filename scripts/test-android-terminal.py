@@ -72,7 +72,8 @@ def resume_from_recents(device, recents_card, task):
 
 
 def open_keyboard(device):
-    tap(device, "⌨", attribute="text")
+    if not keyboard_shown(device):
+        tap(device, "⌨", attribute="text")
     wait_for(lambda: keyboard_shown(device), "Codex's terminal input did not attach to Android's keyboard")
 
 
