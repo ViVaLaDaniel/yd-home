@@ -71,7 +71,6 @@ class PhoneBridge(
         val bin = File(proot.rootfs, "usr/local/bin")
         return listOf(
             Managed.asset(context, SCRIPT, File(bin, COMMAND), Policy.Owned, executable = true),
-            // Agents told about `phone` in 0.20, and AGENTS.md files edited since, still call it that.
         ) + listOf(OLD_COMMAND, "yd-home").map { name ->
             Managed.text(File(bin, name), Policy.Owned, executable = true) {
                 "#!/bin/sh\nexec $COMMAND \"$@\"\n"

@@ -45,7 +45,7 @@
 7 app/src/main/kotlin/dev/omalauncher/linux/LinuxDns.kt
 11 app/src/main/kotlin/dev/omalauncher/linux/OpenBridge.kt
 8 app/src/main/kotlin/dev/omalauncher/linux/Pacman.kt
-15 app/src/main/kotlin/dev/omalauncher/linux/PhoneBridge.kt
+14 app/src/main/kotlin/dev/omalauncher/linux/PhoneBridge.kt
 14 app/src/main/kotlin/dev/omalauncher/linux/ProcShim.kt
 16 app/src/main/kotlin/dev/omalauncher/linux/ProcessTree.kt
 46 app/src/main/kotlin/dev/omalauncher/linux/Proot.kt
@@ -53,7 +53,7 @@
 11 app/src/main/kotlin/dev/omalauncher/linux/Shell.kt
 9 app/src/main/kotlin/dev/omalauncher/linux/SystemUpdates.kt
 16 app/src/main/kotlin/dev/omalauncher/linux/TerminalFont.kt
-8 app/src/main/kotlin/dev/omalauncher/net/Announcements.kt
+6 app/src/main/kotlin/dev/omalauncher/net/Announcements.kt
 7 app/src/main/kotlin/dev/omalauncher/net/Http.kt
 8 app/src/main/kotlin/dev/omalauncher/net/WebSocket.kt
 8 app/src/main/kotlin/dev/omalauncher/storage/LauncherData.kt
