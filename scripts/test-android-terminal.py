@@ -1,7 +1,3 @@
-# /// script
-# requires-python = ">=3.10"
-# dependencies = ["uiautomator2==3.11.1"]
-# ///
 import argparse
 import re
 from time import monotonic, sleep
