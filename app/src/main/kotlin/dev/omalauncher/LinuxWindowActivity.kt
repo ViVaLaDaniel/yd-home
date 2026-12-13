@@ -2,6 +2,7 @@ package dev.omalauncher
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -17,6 +18,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -42,11 +44,14 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.graphics.createBitmap
 import dev.omalauncher.ui.ExtraKeys
 import dev.omalauncher.ui.ImagePicker
+import dev.omalauncher.ui.Icons
 import dev.omalauncher.ui.KeyboardSink
 import dev.omalauncher.theme.Style
 import dev.omalauncher.ui.LauncherStyle
@@ -54,6 +59,7 @@ import dev.omalauncher.ui.LeftToRight
 import dev.omalauncher.ui.WidgetAsks
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.Palette
+import dev.omalauncher.ui.PanelIcon
 import dev.omalauncher.ui.linuxWindowInput
 import dev.omalauncher.ui.terminal.AsciiArt
 import dev.omalauncher.ui.terminal.LaunchSplash
@@ -72,6 +78,7 @@ class LinuxWindowActivity : InstantActivity() {
 
     private var terminal: TerminalWindows.Window? = null
     private var terminalView: NativeTerminalView? = null
+    private var terminalKeyboard: KeyboardSink? = null
 
     private var facesLoaded = false
     private val closeWhenEnded = { closeInstantly() }
@@ -108,7 +115,10 @@ class LinuxWindowActivity : InstantActivity() {
         val font = runtime.terminalFont
         setInstantContent {
             LeftToRight { TerminalWindow(terminal) }
-            BackHandler { backInstantly() }
+            BackHandler {
+                val keyboard = terminalKeyboard
+                if (keyboard?.showing == true) keyboard.hide() else returnToLauncher()
+            }
             val theme = runtime.themes.current
             LaunchedEffect(theme) { terminalView?.colors = TerminalColors.from(theme?.colors.orEmpty()) }
             LaunchedEffect(font.size) {
@@ -133,7 +143,6 @@ class LinuxWindowActivity : InstantActivity() {
     @OptIn(ExperimentalLayoutApi::class)
     @Composable
     private fun TerminalWindow(terminal: TerminalWindows.Window) {
-        var sink by remember { mutableStateOf<KeyboardSink?>(null) }
         val splash =
             remember {
                 if (terminal.command == null || terminal.session != null) return@remember null
@@ -144,8 +153,20 @@ class LinuxWindowActivity : InstantActivity() {
         val density = LocalDensity.current
         val keyboard = (WindowInsets.imeAnimationTarget.getBottom(density) - WindowInsets.navigationBars.getBottom(density)).coerceAtLeast(0)
         Box(Modifier.fillMaxSize().background(Palette.background).systemBarsPadding()) {
-            AndroidView(factory = { KeyboardSink(it, runtime.keyboard).also { v -> sink = v } }, modifier = Modifier.size(1.dp))
+            AndroidView(
+                factory = { KeyboardSink(it, runtime.keyboard).also { sink -> terminalKeyboard = sink } },
+                onRelease = { if (terminalKeyboard === it) terminalKeyboard = null },
+                modifier = Modifier.size(1.dp),
+            )
             Column(Modifier.fillMaxSize().padding(bottom = with(density) { keyboard.toDp() })) {
+                Row(
+                    Modifier.fillMaxWidth().background(Palette.overlay).padding(horizontal = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    PanelIcon(Icons.Chevron, stringResource(R.string.terminal_return_to_launcher), rotation = -90f) { returnToLauncher() }
+                    BasicText(terminal.name, Modifier.weight(1f).padding(horizontal = 6.dp), style = Mono.copy(color = Palette.foreground), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    PanelIcon(Icons.Close, stringResource(R.string.terminal_close_session)) { closeTerminal() }
+                }
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     AndroidView(
                         factory = { context ->
@@ -155,21 +176,40 @@ class LinuxWindowActivity : InstantActivity() {
                                 v.emPx = font.emPx(terminal.ownSize ?: font.size)
                                 v.padPx = font.padPx
                                 v.colors = TerminalColors.from(runtime.themes.current?.colors.orEmpty())
-                                v.onTap = { sink?.takeUnless { it.showing }?.show() }
+                                v.onTap = { terminalKeyboard?.takeUnless { it.showing && it.hasFocus() }?.let(::showTerminalKeyboard) }
                                 v.onFirstContent = { landing = it }
                                 v.onGrid = { _, _, _, _ -> startTerminal(v) }
                                 terminal.session?.let { v.session = it }
-                                if (hasWindowFocus()) takeKeyboard()
+                                v.post { if (terminalView === v && hasWindowFocus()) takeKeyboard() }
                             }
                         },
                         modifier = Modifier.fillMaxSize(),
                     )
                     if (splash != null) LaunchSplash(terminal.name, landing, splash, Modifier.background(Palette.background))
-                    if (LauncherStyle.style[Style.KEYBOARD_BUTTON]) KeyboardButton(Modifier.align(Alignment.BottomEnd)) { sink?.toggle() }
+                    if (LauncherStyle.style[Style.KEYBOARD_BUTTON]) {
+                        KeyboardButton(Modifier.align(Alignment.BottomEnd)) {
+                            terminalKeyboard?.let { if (it.showing) it.hide() else showTerminalKeyboard(it) }
+                        }
+                    }
                 }
                 if (keyboard > 0) ExtraKeys(runtime, Modifier.background(Palette.background))
             }
         }
+    }
+
+    private fun returnToLauncher() {
+        terminalKeyboard?.hide()
+        startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
+    private fun closeTerminal() {
+        returnToLauncher()
+        finishAndRemoveTask()
+    }
+
+    private fun showTerminalKeyboard(keyboard: KeyboardSink) {
+        takeKeyboard()
+        keyboard.show()
     }
 
     /** Claude Code doesn't draw its first frame again whole after a resize. */
@@ -235,12 +275,14 @@ class LinuxWindowActivity : InstantActivity() {
     @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (event.keyCode == KeyEvent.KEYCODE_ESCAPE && event.isMetaPressed && event.action == KeyEvent.ACTION_DOWN) {
-            if (event.repeatCount == 0) backInstantly()
+            if (event.repeatCount == 0) {
+                if (terminal == null) backInstantly() else returnToLauncher()
+            }
             return true
         }
         if (terminal != null) {
             if (event.keyCode == KeyEvent.KEYCODE_W && event.isMetaPressed && event.action == KeyEvent.ACTION_DOWN) {
-                if (event.repeatCount == 0) closeInstantly()
+                if (event.repeatCount == 0) closeTerminal()
                 return true
             }
             if (runtime.keyboard.target === terminalView && runtime.keyboard.handle(event)) return true
@@ -254,6 +296,7 @@ class LinuxWindowActivity : InstantActivity() {
     override fun onPause() {
         super.onPause()
         runtime.keyboard.releaseHeld()
+        terminalKeyboard?.hide()
         if (runtime.keyboard.imagePicker === imagePicker) runtime.keyboard.imagePicker = null
         asks.paused(runtime)
     }

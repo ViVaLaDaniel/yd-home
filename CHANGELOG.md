@@ -4,6 +4,11 @@ The most important changes in each release. The Play Store notes for a release
 are in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 Dates are when the build was uploaded to Play.
 
+## 0.1.4 (versionCode 5) – 2026-12-13
+
+- Return to Y&D Home from the built-in terminal and keep the session available in Android Recents.
+- Keep terminal input available when returning, and add an explicit button to close the session.
+
 ## 0.1.3 (versionCode 4) – 2026-12-13
 
 - Notify GitHub users when a stable update is available.

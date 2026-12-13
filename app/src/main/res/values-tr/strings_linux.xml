@@ -233,4 +233,6 @@
     <string name="link_paused">duraklatıldı. sen sürdürene kadar hiçbir cihaz buna ulaşamaz ve bu cihaz hiçbirini izlemez.</string>
     <string name="link_activity">etkinlik</string>
     <string name="link_activity_none">henüz yok</string>
+    <string name="terminal_return_to_launcher">başlatıcıya dön</string>
+    <string name="terminal_close_session">terminal oturumunu kapat</string>
 </resources>

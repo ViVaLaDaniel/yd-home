@@ -228,4 +228,6 @@
     <string name="link_paused">一時停止中。再開するまで、どのデバイスもこのデバイスに接続できず、このデバイスも他のデバイスに従いません。</string>
     <string name="link_activity">アクティビティ</string>
     <string name="link_activity_none">まだありません</string>
+    <string name="terminal_return_to_launcher">ランチャーに戻る</string>
+    <string name="terminal_close_session">ターミナルセッションを閉じる</string>
 </resources>

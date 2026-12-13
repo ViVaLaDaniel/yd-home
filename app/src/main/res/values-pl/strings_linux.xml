@@ -298,4 +298,6 @@
     <string name="link_paused">wstrzymano. żadne urządzenie nie łączy się z tym, a to nie śledzi żadnego, dopóki nie wznowisz.</string>
     <string name="link_activity">aktywność</string>
     <string name="link_activity_none">jeszcze nic</string>
+    <string name="terminal_return_to_launcher">wróć do ekranu głównego</string>
+    <string name="terminal_close_session">zamknij sesję terminala</string>
 </resources>

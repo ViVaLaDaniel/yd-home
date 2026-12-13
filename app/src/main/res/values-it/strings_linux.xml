@@ -238,4 +238,6 @@
     <string name="link_paused">in pausa. nessun dispositivo raggiunge questo e questo non ne segue nessuno finché non riprendi.</string>
     <string name="link_activity">attività</string>
     <string name="link_activity_none">ancora niente</string>
+    <string name="terminal_return_to_launcher">torna alla schermata home</string>
+    <string name="terminal_close_session">chiudi la sessione del terminale</string>
 </resources>
