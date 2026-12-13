@@ -19,3 +19,9 @@ The GitHub workflow publishes a debug Play-variant APK as the `yd-home-preview` 
 GitHub Actions run 49147536477 passed the Kotlin tests, native sanitizer tests, both variant lint tasks, and the Play-variant debug APK build. The downloaded ARM64 APK identifies as com.vivaladaniel.ydhome version 0.1.0, disables cleartext traffic in the manifest, includes PRoot, and has no SMS or call-log permissions in the manifest. Its SHA-256 is 15f09d2b32ff281a8123ead4d9a59afe339d4b506b7905d0a3b5219103bca8a7.
 
 Physical Redmi testing and a signed Play release are pending.
+
+## Version 0.1.1 preview verification
+
+GitHub Actions run 49159874982 passed Kotlin tests, native sanitizer tests, Android lint and the Play-variant debug APK build. The extracted manifest identified com.vivaladaniel.ydhome at version 0.1.1 (version code 2), with cleartext traffic disabled and without SMS and call-log permissions. The ARM64 APK includes PRoot and the upstream MIT license. SHA-256: 31e062c8137dc7d4913815cd06867c479291105e32f9c1103a6eb0308f109bf7.
+
+The Redmi 14C was reachable over USB with Xiaomi's launcher as the default. Xiaomi returned INSTALL_FAILED_USER_RESTRICTED when the APK install was attempted. Opening the catalog, downloading a widget and checking its screen placement on a physical Redmi are pending.
