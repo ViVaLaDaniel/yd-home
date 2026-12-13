@@ -25,3 +25,13 @@ Physical Redmi testing and a signed Play release are pending.
 GitHub Actions run 49159874982 passed Kotlin tests, native sanitizer tests, Android lint and the Play-variant debug APK build. The extracted manifest identified com.vivaladaniel.ydhome at version 0.1.1 (version code 2), with cleartext traffic disabled and without SMS and call-log permissions. The ARM64 APK includes PRoot and the upstream MIT license. SHA-256: 31e062c8137dc7d4913815cd06867c479291105e32f9c1103a6eb0308f109bf7.
 
 The Redmi 14C was reachable over USB with Xiaomi's launcher as the default. Xiaomi returned INSTALL_FAILED_USER_RESTRICTED when the APK install was attempted. Opening the catalog, downloading a widget and checking its screen placement on a physical Redmi are pending.
+
+## Version 0.1.2 preview verification
+
+On Redmi 14C, 0.1.1 displayed the inherited Omalauncher wordmark at first launch. It also tried to load the Arch Linux ARM root filesystem over HTTP, which the app's Android network policy blocked. Version 0.1.2 uses the app name resource on the welcome screen and downloads the root filesystem directly from the Arch Linux ARM HTTPS mirror ca.us.mirror.archlinuxarm.org. Redirects are disabled for that download.
+
+GitHub Actions run 49163631160 passed Kotlin and native tests, Android lint and the ARM64 APK build. Binary inspection confirmed the new archive URL, removal of the old cleartext URL and removal of the inherited welcome wordmark. SHA-256: 9fcfe5e42a1682f6b7b17d4c89f24315f51c4cb68668673cf6ed9c1377dff7b0.
+
+The 0.1.1 and 0.1.2 CI previews have different signing certificates. The 0.1.1 installation and its data stay on the test phone. Subsequent installable preview builds should be signed with a persistent preview key kept outside Git.
+
+The 0.1.1 catalog displayed 494 widgets and 97 apps on Redmi 14C. For the Linux installation test, the Arch Linux ARM release signature was verified locally using the build-system key fingerprint published by Arch Linux ARM. The archive was copied to the app's external files directory over USB and its SHA-256 was compared on the phone. The existing installation then finished unpacking the root filesystem and setting up pacman. These checks cover the locally staged archive on 0.1.1, rather than a full network install performed by 0.1.2.
