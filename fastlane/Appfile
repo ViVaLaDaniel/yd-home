@@ -1,0 +1,2 @@
+package_name("com.vivaladaniel.ydhome")
+json_key_file("fastlane/play-store-key.json")
