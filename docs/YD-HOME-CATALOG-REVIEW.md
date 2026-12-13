@@ -20,3 +20,11 @@ This snapshot combined the four public indexes on 2026-12-13 UTC. The indexes re
 ## Product identity
 
 Y&D Home uses its own GitHub releases, project links, announcements and changelog. The original widget feed remains its public upstream source. The upstream MIT license is bundled. Linux commands, paths and internal Android class names retain stable identifiers for existing packages and integrations. The Play preview has no FOSS shell debug entry point.
+
+## Static analysis and compatibility
+
+Semgrep 1.185.0 ran nine Kotlin rules across 263 files with no matches. MobSFScan 1.2.0 completed with two task-affinity rule matches, one backup warning and six informational checks. The task-affinity flags are manifest pattern matches. Android 11 and newer include the platform mitigation documented by Android, while the fork still declares Android 10 support. Launcher task behavior was retained for compatibility. Android Auto Backup stays configured as in upstream. App backup excludes the Linux rootfs and archived call data from cloud backup. OWL secret values use an Android Keystore key. A static scan does not establish which backups exist on a device.
+
+The release candidate's public and Russian indexes returned their expected HTTPS URLs without redirects. A path syntax check accepted the published file, preview and icon paths it extracted from those indexes. Physical-device catalog rendering, downloading, installation and live network behavior require a Redmi test.
+
+The four full-screen apps with literal cleartext references were TV Remote, Ollama, Send Files to Linux and Cook. Their source mentions local or LAN connections. A hosted HTTPS endpoint and a per-app compatibility check are needed before replacing any of those integrations. The upstream files were left as published.
