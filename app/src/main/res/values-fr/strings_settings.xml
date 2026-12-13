@@ -29,7 +29,7 @@
     <string name="settings_packages">paquets</string>
     <string name="settings_packages_subtitle">installe des applis et outils Linux avec pacman et l’AUR</string>
     <string name="settings_home_app">appli d’accueil par défaut</string>
-    <string name="settings_home_app_subtitle">fais d’Omalauncher ton écran d’accueil</string>
+    <string name="settings_home_app_subtitle">Choisir l’application d’accueil Android</string>
     <string name="settings_local_network">réseau local</string>
     <string name="settings_local_network_subtitle">permet aux widgets et à linux d’accéder à ton imprimante, home assistant, …</string>
     <string name="settings_permissions">autorisations</string>

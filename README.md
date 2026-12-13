@@ -1,4 +1,17 @@
-# Omalauncher
+# Y&D Home
+
+Y&D Home is an Android launcher based on the complete source of [Omalauncher v1.20.0](https://github.com/SimonSchubert/omalauncher/releases/tag/v1.20.0) by Simon Schubert and contributors. It keeps OWL widgets, the widget catalog and optional Arch Linux. The Android package is `com.vivaladaniel.ydhome`.
+
+## Preview
+
+- Open the app from your existing launcher to try it. To change the default, open **Settings → Default home app** and choose a launcher in Android. The same screen can restore your previous launcher.
+- OWL HTTP requests use HTTPS and WebSockets use WSS. A redirect to cleartext HTTP fails. These rules apply to OWL networking. Optional Linux programs use their own network clients.
+- Android workflows build a debug APK with Play permissions. See the [release checklist](docs/YD-HOME-RELEASE.md) for signing and device checks.
+
+## Upstream features
+
+The documentation below describes the features inherited from Omalauncher. It also names the original project and its Linux commands.
+
 
 An Android home screen with the look of [Omarchy](https://omarchy.org), and an
 optional Arch Linux ARM system next to your phone apps. Omalauncher runs the

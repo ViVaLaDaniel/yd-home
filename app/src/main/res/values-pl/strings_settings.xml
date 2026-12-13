@@ -35,7 +35,7 @@
     <string name="settings_packages_subtitle">instaluj aplikacje i narzędzia Linuksa przez pacman i AUR</string>
     <!-- Shown while Omalauncher isn't the default home app; tapping asks Android to make it one. -->
     <string name="settings_home_app">domyślna aplikacja ekranu głównego</string>
-    <string name="settings_home_app_subtitle">ustaw Omalauncher jako ekran główny</string>
+    <string name="settings_home_app_subtitle">Wybierz aplikację ekranu głównego Androida</string>
     <string name="settings_local_network">sieć lokalna</string>
     <string name="settings_local_network_subtitle">pozwól widżetom i linuksowi łączyć się z drukarką, home assistantem, …</string>
     <string name="settings_permissions">uprawnienia</string>

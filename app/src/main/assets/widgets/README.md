@@ -71,7 +71,7 @@ A file holds declarations, then the nodes it shows:
 
 - `source x = cmd("...") every 5s` runs a bash command in this Arch system, and `x` is its output (`json` parses
   it). `http("https://...")` fetches from Android, with no Linux needed, and `ws("wss://...")` listens to a WebSocket; `stream`, `file` and `clock` are sources
-  too, and `android.battery`, `android.media`, `android.notifications` and more read the phone.
+  too. Y&D Home requires HTTPS for widget requests and WSS for WebSockets. `android.battery`, `android.media`, `android.notifications` and more read the phone.
 - `state x = 0` is a value handlers change (`persist` keeps it across restarts), and `let x = ...` a value worked
   out from the others, again whenever they change.
 - Nodes are `Name { prop: value; ...children }`, with `if c { } else { }`, `for x in list { }` and `let` among them.

@@ -30,7 +30,7 @@
     <string name="settings_packages">пакеты</string>
     <string name="settings_packages_subtitle">Linux-приложения и инструменты из pacman и AUR</string>
     <string name="settings_home_app">лаунчер по умолчанию</string>
-    <string name="settings_home_app_subtitle">сделать Omalauncher главным экраном</string>
+    <string name="settings_home_app_subtitle">Выбрать приложение домашнего экрана Android</string>
     <string name="settings_local_network">локальная сеть</string>
     <string name="settings_local_network_subtitle">доступ виджетов и linux к принтеру, home assistant, …</string>
     <string name="settings_permissions">разрешения</string>

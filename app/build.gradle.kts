@@ -23,11 +23,11 @@ android {
     ndkVersion = prootNdk
 
     defaultConfig {
-        applicationId = "dev.omalauncher"
+        applicationId = "com.vivaladaniel.ydhome"
         minSdk = 29
         targetSdk = 37
-        versionCode = 56
-        versionName = "1.20.0"
+        versionCode = 1
+        versionName = "0.1.0"
         ndk { abiFilters += "arm64-v8a" }
     }
 
@@ -83,7 +83,7 @@ android {
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-sherpa.pro", "proguard-reproducible.pro")
-            signingConfig = signingConfigs.getByName(if (uploadKey != null) "release" else "debug")
+            signingConfig = uploadKey?.let { signingConfigs.getByName("release") }
         }
     }
 }

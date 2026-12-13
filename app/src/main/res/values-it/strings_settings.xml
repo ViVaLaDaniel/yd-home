@@ -29,7 +29,7 @@
     <string name="settings_packages">pacchetti</string>
     <string name="settings_packages_subtitle">installa app e strumenti Linux con pacman e l’AUR</string>
     <string name="settings_home_app">app home predefinita</string>
-    <string name="settings_home_app_subtitle">rendi Omalauncher la tua schermata home</string>
+    <string name="settings_home_app_subtitle">Scegli l’app Home di Android</string>
     <string name="settings_local_network">rete locale</string>
     <string name="settings_local_network_subtitle">permetti a widget e linux di raggiungere la tua stampante, home assistant, …</string>
     <string name="settings_permissions">autorizzazioni</string>

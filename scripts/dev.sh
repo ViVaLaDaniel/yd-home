@@ -2,7 +2,7 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-PKG=dev.omalauncher
+PKG=com.vivaladaniel.ydhome
 
 usage() {
   cat >&2 <<'EOF'
@@ -62,7 +62,7 @@ cmd_install() {
 }
 
 cmd_open() {
-  adb -s "$(pick_serial)" shell am start -n $PKG/.MainActivity >/dev/null
+  adb -s "$(pick_serial)" shell am start -n "$PKG/dev.omalauncher.MainActivity" >/dev/null
 }
 
 cmd_exec() {
@@ -75,7 +75,7 @@ cmd_exec() {
     return 1
   fi
   since="$(adb -s "$serial" shell "date '+%m-%d %H:%M:%S.000'")"
-  adb -s "$serial" shell am start -n $PKG/.MainActivity --es exec "$(remote_quote "$command")" >/dev/null
+  adb -s "$serial" shell am start -n "$PKG/dev.omalauncher.MainActivity" --es exec "$(remote_quote "$command")" >/dev/null
   COMMAND="$command" SERIAL="$serial" SINCE="$since" WAIT="$wait" python3 -I -c '
 import os, re, subprocess, sys, threading
 command = os.environ["COMMAND"]

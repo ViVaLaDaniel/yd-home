@@ -685,10 +685,9 @@ class WidgetServices(
         pin: String?,
     ): ShellResult =
         withContext(Dispatchers.IO) {
-            if (!url.startsWith("https://") && !url.startsWith("http://")) return@withContext ShellResult("", "not an http(s) URL: $url", -1)
+            if (!url.startsWith("https://", ignoreCase = true)) return@withContext ShellResult("", "Widgets require HTTPS", -1)
             val pinned =
                 pin?.let {
-                    if (!url.startsWith("https://")) return@withContext ShellResult("", "pin: needs an https:// URL: $url", -1)
                     Pins.normalize(it) ?: return@withContext ShellResult("", "pin: isn't a SHA-256 (64 hex digits): $it", -1)
                 }
             try {
@@ -717,6 +716,7 @@ class WidgetServices(
                             // The pin is for this one server; wherever else it points isn't known to be it.
                             if (pinned != null) return@withContext ShellResult("", "a pinned request was redirected (to $location), not followed", -1)
                             val next = redirect(code, target, URL(target, location), sendMethod, sendBody)
+                            if (next.url.protocol != "https") return@withContext ShellResult("", "Widgets require HTTPS redirects", -1)
                             target = next.url
                             sendMethod = next.method
                             sendBody = next.body
@@ -749,6 +749,7 @@ class WidgetServices(
         onText: (String) -> Unit,
         onBinary: () -> Unit,
     ) {
+        if (!url.startsWith("wss://", ignoreCase = true)) throw IOException("Widgets require secure WebSockets")
         val pinned = pin?.let { Pins.normalize(it) ?: throw IOException("pin: isn't a SHA-256 (64 hex digits): $it") }
         if (webSockets.incrementAndGet() > MAX_WEBSOCKETS) {
             webSockets.decrementAndGet()

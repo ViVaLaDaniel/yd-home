@@ -1,7 +1,6 @@
 package dev.omalauncher.ui.settings
 
 import dev.omalauncher.ui.LocalPanelScrollEnd
-import android.app.role.RoleManager
 import android.content.Intent
 import android.provider.Settings
 import androidx.annotation.StringRes
@@ -98,20 +97,10 @@ fun SettingsScreen(
     var localNetworkMissing by remember { mutableStateOf(LocalNetwork.missing(context)) }
     // Once Android won't show its dialog any more, the switch is in the app's own settings.
     val askLocalNetwork = rememberAskPermission(LocalNetwork.PERMISSION) { localNetworkMissing = !it }
-    val roles = remember { context.getSystemService(RoleManager::class.java) }
-    val homeRoleMissing = { roles.isRoleAvailable(RoleManager.ROLE_HOME) && !roles.isRoleHeld(RoleManager.ROLE_HOME) }
-    var notHome by remember { mutableStateOf(homeRoleMissing()) }
     LifecycleResumeEffect(Unit) {
-        notHome = homeRoleMissing()
         localNetworkMissing = LocalNetwork.missing(context)
         onPauseOrDispose {}
     }
-    val askHome =
-        rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-            notHome = homeRoleMissing()
-            // Android stops asking after earlier refusals: the choice is then in its home app settings.
-            if (notHome) context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        }
     LaunchedEffect(Unit) { runtime.announcements.check() }
     AnnouncementDialog(runtime)
     OverlayPanel(stringResource(R.string.settings_title), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
@@ -149,12 +138,8 @@ fun SettingsScreen(
                 },
                 SettingsRow(R.string.settings_packages, if (installed) stringResource(R.string.settings_packages_subtitle) else needsLinux, if (installed) onPackages else onLinux),
                 SettingsRow(R.string.link_computers_title, linkedComputersStatus(runtime), onComputers),
-                if (notHome) {
-                    SettingsRow(R.string.settings_home_app, stringResource(R.string.settings_home_app_subtitle)) {
-                        askHome.launch(roles.createRequestRoleIntent(RoleManager.ROLE_HOME))
-                    }
-                } else {
-                    null
+                SettingsRow(R.string.settings_home_app, stringResource(R.string.settings_home_app_subtitle)) {
+                    context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 },
                 if (localNetworkMissing) {
                     SettingsRow(R.string.settings_local_network, stringResource(R.string.settings_local_network_subtitle)) {

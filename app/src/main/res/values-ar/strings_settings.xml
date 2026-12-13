@@ -37,7 +37,7 @@
     <string name="settings_packages_subtitle">تثبيت تطبيقات وبرامج Linux عبر pacman و AUR</string>
     <!-- Shown while Omalauncher isn't the default home app; tapping asks Android to make it one. -->
     <string name="settings_home_app">تطبيق الشاشة الرئيسية الافتراضي</string>
-    <string name="settings_home_app_subtitle">اجعل Omalauncher شاشتك الرئيسية</string>
+    <string name="settings_home_app_subtitle">اختيار تطبيق الشاشة الرئيسية في Android</string>
     <string name="settings_local_network">الشبكة المحلية</string>
     <string name="settings_local_network_subtitle">السماح للأدوات و linux بالوصول إلى طابعتك، home assistant، …</string>
     <string name="settings_permissions">الأذونات</string>

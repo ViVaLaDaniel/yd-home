@@ -32,7 +32,7 @@
     <string name="settings_packages_subtitle">pacman과 AUR로 Linux 앱과 도구 설치</string>
     <!-- Shown while Omalauncher isn't the default home app; tapping asks Android to make it one. -->
     <string name="settings_home_app">기본 홈 앱</string>
-    <string name="settings_home_app_subtitle">Omalauncher를 홈 화면으로 설정</string>
+    <string name="settings_home_app_subtitle">Android 홈 앱 선택</string>
     <string name="settings_local_network">로컬 네트워크</string>
     <string name="settings_local_network_subtitle">위젯과 Linux가 프린터, Home Assistant 등에 연결하도록 허용</string>
     <string name="settings_permissions">권한</string>

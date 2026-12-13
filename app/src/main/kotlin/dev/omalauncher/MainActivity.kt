@@ -2,7 +2,6 @@ package dev.omalauncher
 
 import android.annotation.SuppressLint
 import android.app.ActivityManager
-import android.app.role.RoleManager
 import android.content.Intent
 import android.content.Context
 import android.os.Bundle
@@ -15,9 +14,7 @@ import android.view.MotionEvent
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.core.content.edit
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.withResumed
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -44,7 +41,6 @@ import dev.omalauncher.ui.home.LauncherRoot
 import dev.omalauncher.ui.home.LauncherState
 import dev.omalauncher.ui.home.PromptRequest
 import dev.omalauncher.widgets.market.Share
-import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.system.AppLanguage
 
 class MainActivity : ComponentActivity() {
@@ -77,20 +73,6 @@ class MainActivity : ComponentActivity() {
         }
         handleDebugExec(intent)
         handleSharedWidget(intent)
-        lifecycleScope.launch {
-            snapshotFlow { runtime.launcherReady }.first { it }
-            withResumed { requestHomeRole() }
-        }
-    }
-
-    private fun requestHomeRole() {
-        val roles = getSystemService(RoleManager::class.java)
-        if (!roles.isRoleAvailable(RoleManager.ROLE_HOME) || roles.isRoleHeld(RoleManager.ROLE_HOME)) return
-        val prefs = LauncherData.prefs(this)
-        if (prefs.getBoolean("home_role_asked", false)) return
-        prefs.edit { putBoolean("home_role_asked", true) }
-        @Suppress("DEPRECATION")
-        startActivityForResult(roles.createRequestRoleIntent(RoleManager.ROLE_HOME), 1)
     }
 
     /** Debug builds: `--es exec foot`, or `--es theme kanagawa` (scripts/collage-captures.sh). */

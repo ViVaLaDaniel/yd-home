@@ -33,7 +33,7 @@
     <string name="settings_packages_subtitle">نصب برنامه‌ها و ابزارهای Linux با pacman و AUR</string>
     <!-- Shown while Omalauncher isn't the default home app; tapping asks Android to make it one. -->
     <string name="settings_home_app">برنامه صفحه اصلی پیش‌فرض</string>
-    <string name="settings_home_app_subtitle">استفاده از Omalauncher به‌عنوان صفحه اصلی</string>
+    <string name="settings_home_app_subtitle">انتخاب برنامه صفحه اصلی اندروید</string>
     <string name="settings_local_network">شبکه محلی</string>
     <string name="settings_local_network_subtitle">دسترسی ابزارک‌ها و linux به چاپگر، home assistant، …</string>
     <string name="settings_permissions">مجوزها</string>
