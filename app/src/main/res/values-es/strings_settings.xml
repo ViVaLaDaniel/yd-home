@@ -37,7 +37,7 @@
 
     <string name="permissions_title">permisos</string>
     <string name="permissions_folders_title">carpetas del teléfono</string>
-    <string name="permissions_folders_about">carpetas con tus fotos, descargas y documentos para linux: en Archivos, y para agentes y scripts mediante omalauncher</string>
+    <string name="permissions_folders_about">carpetas con tus fotos, descargas y documentos para linux: en Archivos, y para agentes y scripts mediante yd-home</string>
     <string name="permissions_folders_sdcard">lo que linux guarda en %1$s/Download o %1$s/Documents también lo ven otras apps</string>
     <string name="permissions_folders_add">añadir carpeta</string>
     <string name="permissions_folders_remove">quitar</string>
@@ -49,16 +49,16 @@
     <string name="permissions_mic">micrófono</string>
     <string name="permissions_mic_uses">el micrófono de la barra de prompt, Voice, widgets que escuchan</string>
     <string name="permissions_location">ubicación</string>
-    <string name="permissions_location_uses">aproximada · widgets como el clima, mientras están en pantalla · agentes con omalauncher location</string>
+    <string name="permissions_location_uses">aproximada · widgets como el clima, mientras están en pantalla · agentes con yd-home location</string>
     <string name="permissions_calendar">calendario</string>
-    <string name="permissions_calendar_uses">tus eventos, solo lectura · widgets de calendario · agentes con omalauncher calendar</string>
+    <string name="permissions_calendar_uses">tus eventos, solo lectura · widgets de calendario · agentes con yd-home calendar</string>
     <string name="permissions_call_log">historial de llamadas</string>
     <string name="permissions_call_log_uses">tus llamadas, y borrar las que deslizas · apps de teléfono</string>
     <string name="permissions_sms">mensajes de texto</string>
     <string name="permissions_sms_uses">tus SMS, y enviar los que escribes · apps y widgets de mensajes</string>
     <string name="permissions_screen_lock">bloqueo de pantalla</string>
     <string name="permissions_screen_lock_uses">un servicio de accesibilidad que solo bloquea la pantalla · doble toque en inicio y widgets</string>
-    <string name="screen_lock_description">Permite que Omalauncher bloquee la pantalla cuando tocas dos veces el inicio o un widget lo pide. No recibe eventos ni lee nada de la pantalla.</string>
+    <string name="screen_lock_description">Permite que Y&amp;D Home bloquee la pantalla cuando tocas dos veces el inicio o un widget lo pide. No recibe eventos ni lee nada de la pantalla.</string>
     <string name="permissions_restricted_settings">toca ⋮ › permitir ajustes restringidos y vuelve a intentarlo</string>
     <string name="permissions_contacts">contactos</string>
     <string name="permissions_contacts_uses">nombres y números, solo lectura · apps de teléfono</string>
@@ -67,7 +67,7 @@
     <string name="permissions_kept_calls">llamadas guardadas</string>
     <string name="permissions_kept_calls_uses">whatsapp, messenger y, sin el registro de llamadas, las del teléfono, desde sus notificaciones · solo en el teléfono · al desactivarlo se olvidan</string>
     <string name="permissions_bluetooth">bluetooth</string>
-    <string name="permissions_bluetooth_uses">las baterías y la configuración de tus AirPods · widgets de AirPods · agentes con omalauncher airpods</string>
+    <string name="permissions_bluetooth_uses">las baterías y la configuración de tus AirPods · widgets de AirPods · agentes con yd-home airpods</string>
     <string name="permissions_notifications">notificaciones</string>
     <string name="permissions_notifications_uses">linux mientras se ejecuta, widgets que te notifican</string>
     <string name="permissions_notification_access">acceso a notificaciones</string>
@@ -76,7 +76,7 @@
     <string name="settings_android">configuración de android</string>
     <string name="settings_android_subtitle">la configuración del sistema del teléfono</string>
     <string name="settings_licenses">licencias</string>
-    <string name="settings_licenses_subtitle">software de código abierto en Omalauncher</string>
+    <string name="settings_licenses_subtitle">software de código abierto en Y&amp;D Home</string>
     <string name="settings_hall_of_fame">salón de la fama</string>
     <string name="hall_of_fame_empty">todavía no hay publicaciones</string>
     <string name="hall_of_fame_offline">no se pudieron cargar las publicaciones de X</string>
@@ -88,9 +88,9 @@
     <string name="settings_system_updates">actualizaciones del sistema</string>
     <string name="settings_widget_updates">widgets</string>
     <string name="settings_launcher_updates">launcher</string>
-    <string name="settings_launcher_update_available">hay un Omalauncher nuevo en Google Play</string>
-    <string name="settings_launcher_update_failed">Google Play no pudo actualizar Omalauncher</string>
-    <string name="settings_launcher_update_github">Omalauncher %1$s → %2$s en GitHub</string>
+    <string name="settings_launcher_update_available">hay un Y&amp;D Home nuevo en Google Play</string>
+    <string name="settings_launcher_update_failed">Google Play no pudo actualizar Y&amp;D Home</string>
+    <string name="settings_launcher_update_github">Y&amp;D Home %1$s → %2$s en GitHub</string>
     <string name="settings_update_all">actualizar todo</string>
     <string name="settings_check">comprobar</string>
     <string name="settings_update">actualizar</string>

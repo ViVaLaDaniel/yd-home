@@ -132,7 +132,7 @@
     <string name="style_keyboard_button">키보드 버튼</string>
     <string name="style_keyboard_button_hint">터미널과 Linux 앱 모서리의 ⌨ · 버튼이 없으면 커서가 있는 줄을 탭하여 키보드를 엽니다</string>
     <string name="style_terminal_opens_in">열 위치</string>
-    <string name="style_terminal_built_in_hint">omaterminal: Omalauncher 자체 터미널로, 다른 앱처럼 휴대전화 키보드를 사용합니다 · 지금부터 여는 터미널에 적용</string>
+    <string name="style_terminal_built_in_hint">omaterminal: Y&amp;D Home 자체 터미널로, 다른 앱처럼 휴대전화 키보드를 사용합니다 · 지금부터 여는 터미널에 적용</string>
     <!-- %1$s is the terminal's font size in points, like "10.5"; %2$d how many characters fit across the phone in portrait. -->
     <plurals name="style_terminal_size">
         <item quantity="other">%1$s pt · 세로 모드에서 %2$d열</item>

@@ -44,8 +44,8 @@ class GitHubStars(
 
     internal companion object {
         const val TAG = "GitHubStars"
-        const val REPO_URL = "https://github.com/SimonSchubert/omalauncher"
-        const val API_URL = "https://api.github.com/repos/SimonSchubert/omalauncher"
+        const val REPO_URL = "https://github.com/ViVaLaDaniel/yd-home"
+        const val API_URL = "https://api.github.com/repos/ViVaLaDaniel/yd-home"
         const val CHECK_EVERY = 6 * 60 * 60_000L
         private const val STARS = "stars"
         private const val CHECKED_AT = "checked_at"

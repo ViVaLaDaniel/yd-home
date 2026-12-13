@@ -72,10 +72,11 @@ class PhoneBridge(
         return listOf(
             Managed.asset(context, SCRIPT, File(bin, COMMAND), Policy.Owned, executable = true),
             // Agents told about `phone` in 0.20, and AGENTS.md files edited since, still call it that.
-            Managed.text(File(bin, OLD_COMMAND), Policy.Owned, executable = true) {
-                "#!/bin/sh\n# omalauncher: phone was the name of omalauncher until 0.20\nexec $COMMAND \"$@\"\n"
-            },
-        )
+        ) + listOf(OLD_COMMAND, "yd-home").map { name ->
+            Managed.text(File(bin, name), Policy.Owned, executable = true) {
+                "#!/bin/sh\nexec $COMMAND \"$@\"\n"
+            }
+        }
     }
 
     @AnyThread

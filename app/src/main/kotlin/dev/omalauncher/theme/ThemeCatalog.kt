@@ -77,7 +77,7 @@ class ThemeCatalog(
         error = null
         try {
             if (entries.isEmpty()) entries = withContext(Dispatchers.IO) { readCached() }
-            val json = withContext(Dispatchers.IO) { String(httpGet(CATALOG)) }
+            val json = withContext(Dispatchers.IO) { String(Market.fetchStoreFile("themes.json")) }
             val parsed = parse(json)
             if (parsed.isEmpty()) throw ThemeFailure(R.string.store_theme_page_changed)
             entries = parsed
@@ -153,7 +153,6 @@ class ThemeCatalog(
 
     companion object {
         const val PAGE = "https://omarchy.org/themes/"
-        private const val CATALOG = Market.BASE + "themes.json"
         private const val SITE = "https://omarchy.org"
         private val SAFE_FILE = Regex("^[A-Za-z0-9_-][A-Za-z0-9._-]*$")
         private val COLORS_FILES = setOf("colors.toml", "alacritty.toml")

@@ -89,7 +89,6 @@ fun SettingsScreen(
     onGestures: () -> Unit,
     onPermissions: () -> Unit,
     onComputers: () -> Unit,
-    onHallOfFame: () -> Unit,
 ) {
     val context = LocalContext.current
     val linux by runtime.bootstrap.state.collectAsState()
@@ -158,7 +157,7 @@ fun SettingsScreen(
             UpdatesBox(runtime, installed)
             if (installed) SetupUpdates(runtime)
             SettingsRows(rows)
-            CommunityChips(runtime, onHallOfFame)
+            CommunityChips(runtime)
         }
     }
 }
@@ -374,22 +373,18 @@ private fun ago(millis: Long): String {
 @Composable
 private fun CommunityChips(
     runtime: Runtime,
-    onHallOfFame: () -> Unit,
 ) {
     val context = LocalContext.current
     val stars = runtime.gitHubStars
     LaunchedEffect(Unit) {
         stars.check()
-        runtime.hallOfFame.refresh()
     }
     FlowRow(
         Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        CommunityChip(Icons.X, HallOfFame.AUTHOR_HANDLE) { context.openUrl(HallOfFame.AUTHOR_URL) }
         CommunityChip(Icons.GitHub, "★ " + (stars.count?.let(GitHubStars::label) ?: "")) { context.openUrl(GitHubStars.REPO_URL) }
-        CommunityChip(Icons.X, stringResource(R.string.settings_hall_of_fame), onHallOfFame)
     }
 }
 

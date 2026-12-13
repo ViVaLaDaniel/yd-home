@@ -1,6 +1,7 @@
 package dev.omalauncher.net
 
 import dev.omalauncher.widgets.lang.Pins
+import dev.omalauncher.system.readUpTo
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -66,12 +67,20 @@ fun httpGet(
     url: String,
     connectTimeout: Int = 10_000,
     readTimeout: Int = 20_000,
+    followRedirects: Boolean = true,
+    maxBytes: Int? = null,
 ): ByteArray {
     val c = openHttp(url, connectTimeout, readTimeout)
     c.useCaches = false
+    c.instanceFollowRedirects = followRedirects
     try {
         if (c.responseCode != 200) throw IOException("HTTP ${c.responseCode} for $url")
-        return c.inputStream.use { it.readBytes() }
+        return c.inputStream.use { input ->
+            if (maxBytes == null) return@use input.readBytes()
+            input.readUpTo(maxBytes + 1).also {
+                if (it.size > maxBytes) throw IOException("Response is too large")
+            }
+        }
     } finally {
         c.disconnect()
     }

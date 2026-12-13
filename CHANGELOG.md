@@ -4,6 +4,12 @@ The most important changes in each release. The Play Store notes for a release
 are in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 Dates are when the build was uploaded to Play.
 
+## 0.1.1 (versionCode 2) – 2026-12-13
+
+- Use Y&D Home branding, updates and announcements.
+- Keep the original public widget catalog and verify its downloads from its published HTTPS origin.
+- Limit downloaded catalog files and keep shell debugging out of the Play preview.
+
 ## 1.20.0 (versionCode 56) – 2026-12-12
 
 - Home's pages can turn like paper: style › home screen › page turn › curl bends the sheet over as you swipe

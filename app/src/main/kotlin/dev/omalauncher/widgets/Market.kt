@@ -48,6 +48,16 @@ class Market(
         const val BASE = "https://simonschubert.github.io/omarchy-widgets/"
 
         private const val VERSION = 1
+        private const val MAX_STORE_FILE = 24 * 1024 * 1024
+        private val PATH_SEGMENT = Regex("[A-Za-z0-9._-]+")
+
+        internal fun catalogUrl(path: String): String {
+            require(path.split('/').all { it != "." && it != ".." && PATH_SEGMENT.matches(it) })
+            return BASE + path
+        }
+
+        internal fun fetchStoreFile(path: String): ByteArray =
+            httpGet(catalogUrl(path), followRedirects = false, maxBytes = MAX_STORE_FILE)
 
         private const val PREVIEW_BYTES = 32L shl 20
 
@@ -119,7 +129,7 @@ class Market(
         loading = true
         error = null
         try {
-            entries = withContext(Dispatchers.IO) { Catalog.parse(String(fetchCatalog(catalog, Locale.getDefault()) { httpGet(BASE + it) }), "${kind.word}s") }
+            entries = withContext(Dispatchers.IO) { Catalog.parse(String(fetchCatalog(catalog, Locale.getDefault()) { fetchStoreFile(it) }), "${kind.word}s") }
             refreshedAt = System.currentTimeMillis()
         } catch (e: Exception) {
             // A catalog the store doesn't publish yet (faces.json, before the first face) is an empty one.
@@ -210,7 +220,7 @@ class Market(
             val picked = names.indices.filter { which(exists[it]) }
             val bytes =
                 withContext(Dispatchers.IO) {
-                    picked.associateWith { n -> httpGet(BASE + paths[n].first) }
+                    picked.associateWith { n -> fetchStoreFile(paths[n].first) }
                 }
             if (bytes.any { (n, b) -> sha256Hex(b) != paths[n].second }) return StoreMessage(R.string.store_download_mismatch)
             val fresh = picked.filter { !exists[it] }
@@ -294,7 +304,7 @@ class Market(
         if (previews.wasFetched(path)) {
             previews.fetched(path)
         } else {
-            runCatching { httpGet(BASE + path) }.getOrNull().also { previews.fetched(path, it) }
+            runCatching { fetchStoreFile(path) }.getOrNull().also { previews.fetched(path, it) }
         }
 
     suspend fun icon(
@@ -307,7 +317,7 @@ class Market(
         val img =
             withContext(Dispatchers.IO) {
                 runCatching {
-                    if (e.icon != null) decodeSvgIcon(e.icon!!, size, accent) else decodeImageIcon(httpGet(BASE + e.iconFile), size)
+                    if (e.icon != null) decodeSvgIcon(key.first, size, accent) else decodeImageIcon(fetchStoreFile(key.first), size)
                 }.getOrNull()?.asImageBitmap()
             }
         synchronized(icons) { icons[key] = img }

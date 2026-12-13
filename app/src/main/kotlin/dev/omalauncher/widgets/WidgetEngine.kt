@@ -1117,7 +1117,7 @@ class WidgetEngine(
             # omalauncher
 
             This Arch system runs inside an Android launcher, omalauncher; its source is at
-            https://github.com/SimonSchubert/omalauncher, should you need to understand how the launcher works.
+            https://github.com/ViVaLaDaniel/yd-home, should you need to understand how the launcher works.
 
             ## This Linux
 

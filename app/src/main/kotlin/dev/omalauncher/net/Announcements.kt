@@ -7,7 +7,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.edit
 import dev.omalauncher.BuildConfig
-import dev.omalauncher.widgets.Market
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
@@ -18,8 +17,6 @@ import java.time.Instant
 import java.util.Locale
 
 /**
- * announcements.json lives next to the store's catalog on GitHub Pages.
- *
  * Old launchers read new files: fields they don't know are skipped, as is a button with an action they don't know. A
  * message that needs a newer launcher to make sense says so with minVersionCode.
  */
@@ -103,7 +100,7 @@ class Announcements(
 
     internal companion object {
         const val TAG = "Announcements"
-        const val URL = Market.BASE + "announcements.json"
+        const val URL = "https://raw.githubusercontent.com/ViVaLaDaniel/yd-home/main/store/announcements.json"
         const val CHECK_EVERY = 3 * 60 * 60_000L
         private const val DISMISSED = "dismissed"
         private const val OFF = "off"

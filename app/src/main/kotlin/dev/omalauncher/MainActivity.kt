@@ -77,7 +77,7 @@ class MainActivity : ComponentActivity() {
 
     /** Debug builds: `--es exec foot`, or `--es theme kanagawa` (scripts/collage-captures.sh). */
     private fun handleDebugExec(intent: Intent) {
-        if (!BuildConfig.DEBUG) return
+        if (!BuildConfig.DEBUG || BuildConfig.FLAVOR != "foss") return
         intent.getStringExtra("exec")?.let(runtime::launchApp)
         intent.getStringExtra("theme")?.let { name ->
             lifecycleScope.launch {

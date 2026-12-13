@@ -11,5 +11,5 @@
     <string name="activity_voice">음성</string>
     <string name="activity_settings">설정</string>
     <!-- In Android's notification access settings. -->
-    <string name="notification_listener">Omalauncher 위젯</string>
+    <string name="notification_listener">Y&amp;D Home 위젯</string>
 </resources>
