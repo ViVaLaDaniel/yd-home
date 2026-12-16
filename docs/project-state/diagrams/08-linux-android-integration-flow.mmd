@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph AndroidSide["Android Host (Kotlin + JNI)"]
+        PB["PhoneBridge\n(Unix socket /tmp/omalauncher.sock)"]
+        OB["OpenBridge\n(URLs, FilesActivity, Editor FIFO)"]
+        AB["AudioBridge\n(PulseAudio TCP/Unix -> AudioTrack)"]
+        WL["WaylandServer\n(wayland-0 + wl_shm)"]
+        PS["ProcShim + LinuxDns\n(/proc stat synthesis + resolv.conf)"]
+        SF["PhoneFolders (SAF)"]
+    end
+
+    subgraph GuestSide["PRoot Arch Linux Guest"]
+        OmaCLI["/usr/local/bin/omalauncher\n(aliases: yd-home, phone)"]
+        XdgOpen["xdg-open / omarchy-edit / omarchy-files"]
+        Pulse["PulseAudio Client Apps"]
+        GuiApps["foot / GTK / Mesa Zink Apps"]
+        BindMounts["Bind Mounts:\n~/.config/omalauncher/widgets -> files/widgets\n~/.local/share/omarchy -> files/omarchy\n/sdcard -> externalFiles"]
+    end
+
+    OmaCLI <-->|"JSON over socket (exit codes 0..4)"| PB
+    PB <-->|"Persisted Tree URIs"| SF
+    XdgOpen <-->|"FIFO & Intent bridge"| OB
+    Pulse --> AB
+    GuiApps <-->|"wl_shm fd passing"| WL
+    PS --> GuestSide
+    BindMounts <--> AndroidSide

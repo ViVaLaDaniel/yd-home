@@ -1,0 +1,111 @@
+{
+  "manifest_version": "1.0.0",
+  "generated_at": "2026-12-15T00:45:00+01:00",
+  "project_name": "Kerno (ex Y&D Home)",
+  "repository": "https://github.com/ViVaLaDaniel/yd-home",
+  "upstream_repository": "https://github.com/SimonSchubert/omalauncher",
+  "upstream_base_tag": "v1.20.0",
+  "upstream_base_commit": "1d026c7",
+  "fork_import_commit": "1d4ab87",
+  "audited_base_branch": "main",
+  "audited_head_commit": "9951fc9b104f2bafebf7295ae9c3d242bd35dc27",
+  "documentation_branch": "docs/project-state",
+  "google_drive_workspace_folder": "https://drive.google.com/drive/folders/1v4n4W7WqYCJdv7NngXvxUK9GCi2dcaqh",
+  "chatgpt_master_doc_audited": "https://docs.google.com/document/d/1UOketFbaie-WZmo2lRjZXfEfG_6Dy0QBUTdH2ox4tKY/edit",
+  "current_stage": "R0_STABILIZE_AND_VERIFY",
+  "next_priority_action_id": "R0-1",
+  "app_metadata": {
+    "display_name": "Y&D Home",
+    "target_brand_candidate": "Kerno",
+    "namespace": "dev.omalauncher",
+    "application_id": "com.vivaladaniel.ydhome",
+    "version_name": "0.1.4",
+    "version_code": 5,
+    "min_sdk": 29,
+    "target_sdk": 37,
+    "compile_sdk": "android-37.1",
+    "abis": ["arm64-v8a"],
+    "flavors": ["foss", "play"],
+    "owl_compiler_level": 31,
+    "latest_release_apk_bytes": 22519416,
+    "latest_release_apk_sha256": "46c5b262f9a4b8e2f06372429bf68b847d1310eab1bf03ff75148635fdcf0dd4"
+  },
+  "test_execution_summary": {
+    "owl_jar": {
+      "status": "VERIFIED",
+      "result": "PASS",
+      "artifact": "owl/build/cli/owl.jar"
+    },
+    "owl_unit_tests_en_us": {
+      "status": "VERIFIED",
+      "result": "PASS",
+      "total": 261,
+      "passed": 261,
+      "failed": 0,
+      "skipped": 0
+    },
+    "owl_unit_tests_host_ru_locale": {
+      "status": "VERIFIED",
+      "result": "PARTIAL_FAIL",
+      "total": 261,
+      "passed": 260,
+      "failed": 1,
+      "failing_test": "dev.omalauncher.widgets.lang.LangTest.todayReadsOpenMeteo"
+    },
+    "app_unit_tests_and_lint_local_windows": {
+      "status": "BLOCKED",
+      "blocker": "Missing gitignored app/libs/sherpa-onnx.aar on Windows; requires running scripts/fetch-sherpa.sh in WSL2/Linux.",
+      "github_ci_status_at_head": "PASS (run 49170434724 on ubuntu-latest)"
+    },
+    "physical_device_redmi_14c_tests": {
+      "status": "BLOCKED",
+      "blocker": "No ADB device attached during audit (adb devices empty) and existing Redmi 0.1.1 preview uses debug signing key incompatible with 0.1.4 GitHub release key."
+    }
+  },
+  "active_blockers_and_p0_risks": [
+    {
+      "id": "SEC-P0-01",
+      "severity": "P0",
+      "status": "VERIFIED",
+      "location": "app/src/main/kotlin/dev/omalauncher/linux/Bootstrap.kt:480-496",
+      "summary": "Unchecked path, symlink, and hardlink traversal (Tar-Slip) during Arch Linux rootfs extraction."
+    },
+    {
+      "id": "SEC-P0-02",
+      "severity": "P0",
+      "status": "VERIFIED",
+      "location": "app/src/main/kotlin/dev/omalauncher/linux/Bootstrap.kt:36,401-463",
+      "summary": "Arch Linux ARM rootfs tarball (network or external /sdcard staged) is extracted without SHA-256 or PGP signature verification."
+    },
+    {
+      "id": "ISS-P0-03",
+      "severity": "P0",
+      "status": "BLOCKED",
+      "location": "app/build.gradle.kts:138-148",
+      "summary": "Missing local app/libs/sherpa-onnx.aar blocks local Windows execution of :app unit tests and Android Lint."
+    }
+  ],
+  "documents": [
+    { "path": "docs/project-state/README.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/PROJECT_STATE.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/CURRENT_ARCHITECTURE.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/MODULE_INVENTORY.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/DEPENDENCY_MAP.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/SCREEN_INVENTORY.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/USER_FLOWS.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/OWL_ENGINE.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/AI_PROVIDERS.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/AGENT_RUNTIME.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/OBSIDIAN_GITHUB_INTEGRATION.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/PERFORMANCE.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/SECURITY_AUDIT.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/TEST_REPORT.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/COMPETITOR_RESEARCH.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/ARCHITECTURE_GAP_ANALYSIS.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/ROADMAP.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/DECISIONS.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/KNOWN_ISSUES.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/NEXT_ACTION.md", "status": "VERIFIED" },
+    { "path": "docs/project-state/HANDOFF.md", "status": "VERIFIED" }
+  ]
+}

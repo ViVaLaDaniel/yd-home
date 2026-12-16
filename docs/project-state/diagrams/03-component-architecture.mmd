@@ -1,0 +1,20 @@
+flowchart LR
+    MainAct["MainActivity"] --> Runtime["Runtime"]
+    LinuxWinAct["LinuxWindowActivity\n(+19 Agent Aliases)"] --> Runtime
+    OwlAppAct["OwlAppActivity"] --> Runtime
+    FilesAct["FilesActivity"] --> Runtime
+    EditorAct["EditorActivity"] --> Runtime
+    VoiceAct["VoiceActivity"] --> Runtime
+    SettingsAct["SettingsActivity"] --> Runtime
+
+    Runtime --> Apps["AndroidAppCatalog\n+ AppUsage"]
+    Runtime --> Themes["ThemeStore + StyleStore\n+ OmarchyRelease + ThemeCatalog"]
+    Runtime --> Widgets["WidgetEngine + HomeStore\n+ Market (x4 kinds)"]
+    Runtime --> Boot["Bootstrap + Pacman\n+ Provisioner + StepJournal"]
+    Runtime --> Proot["Proot + ProcShim\n+ LinuxDns + Gpu"]
+    Runtime --> Bridges["PhoneBridge + OpenBridge\n+ AudioBridge + SessionBus"]
+    Runtime --> Sync["ComputerLink + DeviceSync"]
+    Runtime --> TermMgr["TerminalWindows\n+ TerminalTiles"]
+    Runtime --> Wayland["WaylandServer\n+ WindowManager"]
+    Runtime --> VoiceMgr["VoiceSession + AgentLink\n+ Speech + Speaker"]
+    Runtime --> Upd["LauncherUpdates (foss/play)\n+ SystemUpdates + Announcements"]

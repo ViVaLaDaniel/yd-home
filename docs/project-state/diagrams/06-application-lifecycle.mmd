@@ -1,0 +1,20 @@
+stateDiagram-v2
+    [*] --> AppOnCreate: Process Start
+    AppOnCreate --> MainActivityOnCreate: HOME or LAUNCHER Intent
+    MainActivityOnCreate --> RuntimeStart: runtime.start() (idempotent)
+
+    state RuntimeStart {
+        [*] --> CheckSetup
+        CheckSetup --> SetupScreen: launcherReady == false
+        CheckSetup --> DesktopScreen: launcherReady == true
+        SetupScreen --> ThemeEnsureRelease: finishWelcome()
+        DesktopScreen --> ThemeEnsureRelease: Background 70-80MB check
+        DesktopScreen --> LinuxIdle: !bootstrap.wanted || linuxStopped
+        DesktopScreen --> LinuxServiceActive: bootstrap.wanted && !linuxStopped
+    }
+
+    DesktopScreen --> LinuxWindowActivity: Launch Terminal / Codex / Wayland App
+    LinuxWindowActivity --> DesktopScreen: Back arrow (Session kept in TerminalWindows)
+    LinuxWindowActivity --> SessionClosed: Close X or process exit (finishAndRemoveTask)
+    LinuxWindowActivity --> KilledByOS: Low RAM process death on Redmi 14C
+    KilledByOS --> SilentFinish: Tap Recents card -> terminalWindows[id] == null -> finishAndRemoveTask()

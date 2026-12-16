@@ -1,0 +1,45 @@
+{
+  "executed_at": "2026-12-15T00:28:27+01:00",
+  "commit_sha": "9951fc9b104f2bafebf7295ae9c3d242bd35dc27",
+  "environment": {
+    "os": "Windows 11 10.0 amd64",
+    "jdk": "Microsoft OpenJDK 17.0.21.103-hotspot",
+    "gradle": "9.9.3",
+    "android_sdk": "platforms;android-37.1, build-tools;36.0.0, ndk;30.0.16248370, cmake;3.22.1"
+  },
+  "runs": [
+    {
+      "command": ".\\gradlew.bat :owl:test --rerun-tasks --no-daemon -Duser.language=en -Duser.country=US",
+      "exit_code": 0,
+      "total_tests": 261,
+      "passed": 261,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": [
+        { "name": "dev.omalauncher.widgets.lang.AppSearchTest", "tests": 13, "failures": 0, "time_sec": 0.023 },
+        { "name": "dev.omalauncher.widgets.lang.BspTest", "tests": 5, "failures": 0, "time_sec": 0.387 },
+        { "name": "dev.omalauncher.widgets.lang.LangTest", "tests": 170, "failures": 0, "time_sec": 4.450 },
+        { "name": "dev.omalauncher.widgets.lang.ShaderCostTest", "tests": 5, "failures": 0, "time_sec": 0.167 },
+        { "name": "dev.omalauncher.widgets.lang.Space3dTest", "tests": 20, "failures": 0, "time_sec": 0.224 },
+        { "name": "dev.omalauncher.widgets.market.MarketTest", "tests": 31, "failures": 0, "time_sec": 0.071 },
+        { "name": "dev.omalauncher.widgets.market.ShareTest", "tests": 14, "failures": 0, "time_sec": 1.009 },
+        { "name": "dev.omalauncher.widgets.market.SubmitTest", "tests": 3, "failures": 0, "time_sec": 0.004 }
+      ]
+    },
+    {
+      "command": ".\\gradlew.bat :owl:test :owl:owlJar --no-daemon (host default ru_RU locale)",
+      "exit_code": 1,
+      "total_tests": 261,
+      "passed": 260,
+      "failures": 1,
+      "failing_case": "dev.omalauncher.widgets.lang.LangTest.todayReadsOpenMeteo (LangTest.kt:147)"
+    },
+    {
+      "command": ".\\gradlew.bat :app:testFossDebugUnitTest / :app:lintFossDebug --no-daemon",
+      "exit_code": 1,
+      "failed_task": ":app:preFossDebugBuild",
+      "reason": "C:\\Users\\wiwal\\GIT\\yd-home\\app\\libs\\sherpa-onnx.aar is missing; run scripts/fetch-sherpa.sh"
+    }
+  ]
+}
