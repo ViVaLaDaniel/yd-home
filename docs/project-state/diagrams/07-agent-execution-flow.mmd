@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant U as User
+    participant PB as PromptBar / VoiceScreen
+    participant RT as Runtime
+    participant TW as LinuxWindowActivity + TerminalWindows
+    participant AL as VoiceSession + AgentLink (ACP / stream-json)
+    participant PR as PRoot Guest (Arch ARM)
+
+    alt Text Prompt from PromptBar
+        U->>PB: Types prompt & submits
+        PB->>RT: runtime.terminal("codex <quoted>; exec bash", "Codex", agent)
+        RT->>TW: Opens CodexWindow (NEW_DOCUMENT task)
+        TW->>PR: forkpty() -> libproot.so -> bash -> codex
+        PR-->>TW: ANSI VT stream rendered via libghostty-vt
+    else Voice / Structured Session via VoiceScreen
+        U->>PB: Taps Mic / Voice
+        PB->>AL: VoiceSession starts AgentLink (CodexLink / ClaudeLink / AcpLink)
+        AL->>PR: Spawns agent stdio / ACP process via Proot
+        PR-->>AL: JSON-RPC / stream-json events (Thinking, Step, Ask, Text, Done)
+        AL-->>U: Displays bubbles, speaks TTS, prompts user on LinkEvent.Ask approval
+    end

@@ -1,0 +1,29 @@
+flowchart TD
+    AppMod[":app (Android Application, JVM 11)"]
+    OwlMod[":owl (Pure Kotlin JVM Library & CLI, JVM 17)"]
+
+    subgraph NativeCMake["CMake Native Targets (app/src/main/cpp)"]
+        LibWl["libwlbridge.so (wlbridge.c)"]
+        LibScene["libscene3d.so (scene3d.c + mesh3d.c)"]
+        LibPix["libpixels.so (pixels.c)"]
+        LibProc["libprocstat.so (procstat.c)"]
+        LibTerm["libterminal.so (pty.c + vt.c / noterminal.c)"]
+        LibAap["libaap.so (aap.c Bluetooth L2CAP)"]
+    end
+
+    subgraph ExternalFetched["Fetched Build/Prebuilt Artifacts (Gitignored)"]
+        Ghostty["libghostty-vt (Zig static/shared)"]
+        Sherpa["app/libs/sherpa-onnx.aar (JNI + ONNX Runtime)"]
+        PRootSo["jniLibs/arm64-v8a/libproot.so\n+ libproot-loader.so + libtalloc.so + libandroid-shmem.so"]
+    end
+
+    AppMod --> OwlMod
+    AppMod --> LibWl
+    AppMod --> LibScene
+    AppMod --> LibPix
+    AppMod --> LibProc
+    AppMod --> LibTerm
+    AppMod --> LibAap
+    LibTerm --> Ghostty
+    AppMod --> Sherpa
+    AppMod -.->|"execve from nativeLibraryDir"| PRootSo

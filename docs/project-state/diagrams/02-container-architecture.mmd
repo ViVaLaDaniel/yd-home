@@ -1,0 +1,36 @@
+flowchart TB
+    subgraph APK["Android Process (com.vivaladaniel.ydhome)"]
+        UI["Jetpack Compose UI Layer\n(Home, Drawer, Store, Settings, Files, Voice)"]
+        RT["Runtime Service Locator\n(App.runtime singleton)"]
+        OWL["OWL Engine (:owl + widgets/)\nCompiler v31 + Compose Renderer"]
+        Term["Built-in Terminal Engine\n(TerminalWindows + pty.c + libghostty-vt)"]
+        WL["Kotlin Wayland Compositor\n(WaylandServer + wlbridge.c shm)"]
+        Voice["Speech & TTS Engine\n(sherpa-onnx Parakeet/Supertonic + Android Speech)"]
+        Sec["Android Keystore SecretBox\n(AES-256-GCM)"]
+    end
+
+    subgraph Storage["App & Shared Storage"]
+        AppFiles["filesDir\n(widgets/, style/, home/, omarchy/, link/, arch/)"]
+        NoBackup["noBackupFilesDir\n(670 MB Parakeet & Supertonic ONNX models)"]
+        SAF["Android SAF Grants\n(PhoneFolders persisted tree URIs)"]
+    end
+
+    subgraph Guest["Optional PRoot Guest (files/arch)"]
+        PRootBin["libproot.so\n(User-space syscall translator)"]
+        ArchFS["Arch Linux ARM Userland\n(pacman, bash, foot, git, sshd, mise)"]
+        CLIAgents["Installed CLI Agents\n(codex, claude, opencode, hermes, agy, ...)"]
+    end
+
+    UI <--> RT
+    RT --> OWL
+    RT --> Term
+    RT --> WL
+    RT --> Voice
+    OWL --> Sec
+    RT <--> AppFiles
+    Voice <--> NoBackup
+    RT <--> SAF
+    Term <-->|"forkpty + proot"| PRootBin
+    WL <-->|"Unix domain socket + shm fd"| ArchFS
+    PRootBin --> ArchFS
+    ArchFS --> CLIAgents

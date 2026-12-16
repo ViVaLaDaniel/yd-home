@@ -1,0 +1,40 @@
+# Competitor & Ecosystem Analysis
+
+Comparative engineering, UX, battery, monetization, and licensing audit across 11 modern Android launchers and AI surfaces (`2026-12`).
+
+---
+
+## 1. Landscape Matrix & License Compliance Boundaries
+
+> [!CAUTION]
+> **GPL-3.0 Contamination Warning:** **Kvaesitso**, **KISS Launcher**, **Olauncher**, and several **t-ui** forks are licensed under **GPL-3.0**. Because Kerno builds on MIT-licensed Omalauncher with a planned **Freemium OSS Core + Optional Paid Pro / Commercial Google Play distribution**, engineers and AI agents **MUST NEVER copy source code** from GPL-3.0 launchers. Study UX interaction patterns only, or reuse code strictly from MIT / Apache-2.0 / BSD sources (including our own codebase!).
+
+| Launcher | Archetype | License | Monetization | Idle Battery / RAM | Key Strength | Top User Pain Points (Reviews / Issues) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Omalauncher** (Upstream) | Tiling-WM + OWL + PRoot Arch + CLI Agents | **MIT** (+ GPL-2.0 `proot` separate exec) | Free OSS | Low (Lite) / High when active Linux/shaders run | Unmatched OWL engine v31, Ghostty VT, Wayland, ACP voice | Dense monospace box-in-box UI, 70 MB Omarchy download, intimidating for non-Linux users |
+| **Niagara Launcher** | One-handed ergonomic vertical list | Proprietary | Freemium + Pro (~$13.99/yr or ~$42.99 lifetime) | **Very Low** | Fastest thumb ergonomics, inline notification previews, calm focus | Rigid single-column layout; no programmable/AI widgets or power-user dashboard |
+| **Smart Launcher 6** | Auto-categorized adaptive grid | Proprietary | Freemium + Pro (sub / lifetime) | Low–Moderate (occasional weather/location spikes) | Automatic app drawer categories, adaptive wallpaper theming, widget stacks | Occasional battery regressions after OS updates; expensive Pro tiers; learning curve from Nova |
+| **Kvaesitso** (`MM2-0/Kvaesitso`) | Search-first universal launcher | **GPL-3.0** (DO NOT COPY CODE) | Free FOSS | Low–Moderate (local file/contact indexing) | Unified local search bar (apps, files, tags, calendar, calculator, plugins) | Setup complexity for tags/widgets; occasional search index lag on huge media trees |
+| **Lawnchair** | Stock Pixel Launcher + customization | **Apache-2.0** | Free FOSS | Moderate | Familiar Pixel UX, icon packs, QuickSwitch, At-a-Glance | Slow stable release cadence; Android 15/16 gesture animation friction without root |
+| **AIO Launcher** | Information-dense single-screen feed | Proprietary | Freemium + One-time Pro + separate AI sub | Moderate–High (live feeds/scripts) | Everything visible at once (notes, mail, timers, stats, Tasker, Lua/AI) | Visually overwhelming text wall; higher battery drain when many live cards poll |
+| **KISS Launcher** | Ultra-light fuzzy search bar (< 2 MB) | **GPL-3.0+** (DO NOT COPY CODE) | Free FOSS | **Ultra Low** (zero internet perm!) | Instant habit-learning fuzzy search on ancient/budget phones | Minimal widget support; Spartan UI |
+| **Olauncher** | Digital detox 4–8 text apps | **GPL-3.0** (DO NOT COPY CODE) | Free FOSS | **Ultra Low** | Screen-time reduction, zero clutter, double-tap lock | Too barebones for work/knowledge tasks |
+| **Minimalist Phone** | Commercial digital wellness detox | Proprietary | Trial-to-paid sub / lifetime | Very Low | App time-blockers, monochrome discipline, strong revenue proof | Paywall friction for basic launcher features |
+| **Total Launcher** | Freeform WYSIWYG layout studio | Proprietary | Freemium + Pro + paid theme packs | Moderate | Independent portrait/landscape/foldable WYSIWYG editing | Steep 1990s-style editor UI; hours of manual tweaking |
+| **t-ui / Re:T-UI / tdroid** | CLI shell prompt as home screen | **GPL / MIT** (varies) | Free FOSS | Very Low | Direct aliases, Termux integration, scriptable | Unusable one-handed while walking; hostile to everyday phone use |
+| **OHM / Omarchy Ecosystem** | Desktop-synced aesthetic themes | MIT / OSS | Free | Moderate | Cohesive 23 color palettes & desktop workflow appeal | Tied tightly to DHH's Omarchy desktop branding rather than mobile-first UX |
+
+---
+
+## 2. Feature Extraction & Reuse Evaluation for Kerno
+
+Every candidate capability evaluated against **real user problems**, **existing `9951fc9` code reuse**, **Redmi 14C performance cost**, and a **minimum validation experiment**:
+
+| Useful Capability | User Problem Solved | Existing Kerno Equivalent (`9951fc9`) | Code Reuse Strategy & License | Effort | Redmi 14C Perf Impact | Priority | Minimum Validation Experiment |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **1. Calm "Quiet Home" Default (4–8 Favorites + Day Summary + Unified Bar)** *(Niagara / Olauncher lesson)* | Eliminates visual anxiety and box-in-box clutter on first launch | `HomeGrid` + `10-today.owl` + `strip.owl` + `PromptBar.kt` (`VERIFIED`) | **100% Own MIT Code:** Ship a clean default `layout.toml` + `style.toml` (`border-width = 0.5`, soft corners, zero 70 MB background download) | **Low** | **Improves FPS & RAM** (fewer active tiles on page 1) | **P1 (`R1`)** | Compare 5-second visual comprehension & cold-start PSS vs current stock layout on Redmi 14C |
+| **2. Local-First Unified Search (Apps + Shortcuts + Obsidian Notes + Actions)** *(Kvaesitso / KISS lesson)* | Finds an app or personal note in <1.5s without opening 3 apps or hitting network | `PromptBar.kt` + `owl/.../AppSearch.kt` fuzzy ranker + `PhoneFolders.kt` SAF (`PARTIAL`) | **100% Own MIT Code:** Extend `PromptBar` / Command Center to query `AppSearch` over both `AndroidAppCatalog` and lightweight SAF Markdown filename/heading cache (no GPL code!) | **Medium** | **Very Low** (<5 MB index in RAM, zero network) | **P1 (`R1`–`R2`)** | Benchmark p95 search latency (<150 ms) on a 1,000-note SAF vault |
+| **3. Automatic App Drawer Tabs (`All / Personal / Work / Linux / Tools`)** *(Smart Launcher lesson)* | Saves manual folder sorting across 100+ apps | `drawer.owl` already groups `personal`, `work`, `linux`, `shortcuts` (`VERIFIED`) | **100% Own MIT Code:** Refine `drawer.owl` with clean segmented filter pills + Android `ApplicationInfo.category` grouping | **Low** | **Zero extra cost** (`drawer.owl` already pre-warmed) | **P1 (`R1`)** | Measure time-to-launch non-favorite app across 10 trials |
+| **4. Context Profiles (`Personal / Work / Focus`)** *(Minimalist Phone / Total Launcher lesson)* | Separates work tools/agents from evening calm without changing launchers | `HomeStore` already supports multiple `Screen` layouts (`MAIN`, `COVER`, `UNFOLDED` in `Home.kt:125-129`)! | **100% Own MIT Code:** Extend `HomeStore` layout switching to named user profiles (`personal`, `work`, `focus`) | **Medium** | **Zero background cost** (switches active `layout.toml` section) | **P2 (`R5` / Pro)** | Founder dogfooding for 7 days switching Work ↔ Focus |
+| **5. Safe Natural-Language Layout & Micro-App Studio** *(Unique Kerno Moat — beyond AIO/Total)* | Users want custom dashboards/timers/checklists without 2 hours of WYSIWYG tweaking | `:owl` v31 + `PanelPreview` + `StyleFile` (`PARTIAL` — currently needs Linux CLI) | **100% Own MIT Code:** Add `CompilePolicy.AI_SAFE` + diff preview + 10-version rollback ring buffer via `ProviderAdapter` | **Medium** | **Zero idle cost** (runs only on user prompt; `Budget` caps runtime at 200k steps) | **P2 (`R5` / Pro)** | Run 20 diverse layout/widget prompts; require 100% safe compile & 1-tap Undo |
+| **6. Thin-Client Remote Agent & Pocket Ops (`HYBRID`)** *(Unique Kerno Moat — beyond t-ui/Termux)* | Check server/CI or run Codex/Hermes tasks from a 4 GB phone without draining battery | `voice/AgentLink.kt` (18 ACP/stdio parsers) + `Http.kt` cert pinning (`PARTIAL`) | **100% Own MIT Code:** Decouple `AgentLink` from `Proot` to run over WSS/HTTPS to PC/VPS (`Hermes`/`ORCA`) | **Medium–High** | **Saves 2.1 GB disk & >300 MB RAM** vs local PRoot | **P2 (`R4` / Pro)** | Submit task from phone → toggle Airplane Mode 2 min → reconnect and verify cursor replay + `AI-Inbox` note |

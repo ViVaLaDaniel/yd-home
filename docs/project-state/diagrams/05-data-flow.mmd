@@ -1,0 +1,11 @@
+flowchart LR
+    Sources["Data Sources\n(android.*, https://, wss://,\nproot cmd/stream/file, SAF)"]
+    SecretBox["SecretBox (Android Keystore)\nAES-256-GCM"]
+    WidgetInst["WidgetInstance\n(OWL Env + Budget 200k steps)"]
+    ComposeTree["Compose Render Tree\n(WidgetTile / WidgetScreen)"]
+    Persist["Versioned JSON & TOML\n(layout.toml, style.toml, .market.json)"]
+
+    SecretBox -->|"Injects header/query secret\nto literal HTTPS host only"| Sources
+    Sources -->|"JSON / Text / State"| WidgetInst
+    Persist <-->|"Atomic tmp+rename"| WidgetInst
+    WidgetInst -->|"Evaluated Node Tree"| ComposeTree

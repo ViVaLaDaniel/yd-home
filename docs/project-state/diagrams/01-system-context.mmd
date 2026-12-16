@@ -1,0 +1,27 @@
+flowchart TD
+    User["Android User"]
+    subgraph Phone["Android 10+ ARM64 Device"]
+        Kerno["Y&D Home / Kerno APK\n(com.vivaladaniel.ydhome)"]
+        AndroidOS["Android OS Services\n(LauncherApps, SAF, Keystore,\nWebView, Speech, Bluetooth, Notifications)"]
+    end
+
+    subgraph ExternalNet["External Network Endpoints (HTTPS)"]
+        GHReleases["GitHub Releases & Raw\n(ViVaLaDaniel/yd-home)"]
+        WidgetCatalog["Upstream Widget & Theme Store\n(simonschubert.github.io/omarchy-widgets)"]
+        OmarchyRepos["Upstream Theme Wallpaper Repos\n(raw.githubusercontent.com/omacom/*)"]
+        ArchMirror["Arch Linux ARM Mirror & Pacman\n(ca.us.mirror.archlinuxarm.org)"]
+        ModelHosts["Voice & GPU Blob Hosts\n(HuggingFace, GitHub Releases)"]
+        AgentAPIs["Coding Agent CLIs & LLM APIs\n(mise.run, npm, OpenAI, Anthropic, etc.)"]
+    end
+
+    LANPeer["Linked Desktop / Peer Phone\n(SSH over LAN via ComputerLink)"]
+
+    User -->|"Touch, Gestures, Voice, Keyboard"| Kerno
+    Kerno <-->|"Intents, SAF Tree URIs, Media, Perms"| AndroidOS
+    Kerno -->|"FOSS Update Check & Announcements"| GHReleases
+    Kerno -->|"Catalog JSON & .owl Fetch"| WidgetCatalog
+    Kerno -->|"70-80 MB Background Theme Sync"| OmarchyRepos
+    Kerno -->|"Optional Rootfs & Packages"| ArchMirror
+    Kerno -->|"Optional Parakeet/Supertonic & PanVK/Turnip"| ModelHosts
+    Kerno <-->|"Agent Prompts & Tool Streams"| AgentAPIs
+    LANPeer <-->|"SSH Port + NSD mDNS"| Kerno
